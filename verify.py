@@ -21,7 +21,7 @@ with Server(["dart", "run", "bin/server.dart"], cwd=SERVER) as s:
     assert str(cmp["avgDays"]) not in src, "the average must come from the records, not the source"
 
 ap = AppPlayer()
-ap.register_server(SERVER_ID, "Farm log", cwd=SERVER)
+ap.register_server(SERVER_ID, "Farm log", server_dir=SERVER)
 ap.restart()
 ap.open_server(SERVER_ID)
 ap.wait_text("This season")
